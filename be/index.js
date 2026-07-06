@@ -1,3 +1,5 @@
+//
+
 // server.js
 // Wordle backend API - Express.js
 //
@@ -20,6 +22,25 @@ const express = require("express");
 const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
+
+const SECRET_KEY = "my-super-secret-key"; // keep this private
+
+function pickWordForToday() {
+  const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+
+  const hash = crypto
+    .createHash("sha256")
+    .update(today + SECRET_KEY)
+    .digest("hex");
+
+  // Convert first 8 hex digits into an integer
+  const value = parseInt(hash.substring(0, 8), 16);
+
+  console.log(WORDS[value % WORDS.length]);
+
+  return WORDS[value % WORDS.length];
+}
 
 const app = express();
 const PORT = 3000;
@@ -53,7 +74,7 @@ if (WORDS.length === 0) {
 
 // ---- Game state (single game, in-memory) ----
 let state = {
-  answer: pickRandomWord(),
+  answer: pickWordForToday(),
   attempts: 0,
 };
 
@@ -101,7 +122,7 @@ function scoreGuess(guess, answer) {
 
 // ---- Routes ----
 app.post("/api/new-game", (req, res) => {
-  state.answer = pickRandomWord();
+  state.answer = pickWordForToday();
   state.attempts = 0;
   res.json({ message: "New game started" });
 });

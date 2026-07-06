@@ -14,6 +14,41 @@ const statusEl = document.getElementById("status");
 const keyboardEl = document.getElementById("keyboard");
 const newGameBtn = document.getElementById("newGameBtn");
 
+let validWords = new Set();
+
+async function loadWords() {
+  try {
+    const res = await fetch("words.csv");
+    const csv = await res.text();
+
+    const lines = csv.trim().split(/\r?\n/);
+
+    // Find the "word" column
+    const headers = lines[0].split(",");
+    const wordIndex = headers.findIndex(
+      (h) => h.trim().toLowerCase() === "word",
+    );
+
+    if (wordIndex === -1) {
+      throw new Error("No 'word' column found.");
+    }
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",");
+      const word = cols[wordIndex]?.trim().toLowerCase();
+
+      if (word && word.length === WORD_LENGTH) {
+        validWords.add(word);
+      }
+    }
+
+    console.log(`Loaded ${validWords.size} valid words.`);
+  } catch (err) {
+    console.error("Failed to load words.csv", err);
+    setStatus("Could not load dictionary.");
+  }
+}
+
 // ---- Build grid ----
 function buildGrid() {
   grid.innerHTML = "";
@@ -101,6 +136,11 @@ async function submitGuess() {
   }
 
   setStatus("Checking...");
+
+  if (!validWords.has(currentGuess.toLowerCase())) {
+    setStatus("Not in word list");
+    return;
+  }
   try {
     const res = await fetch(`${API_BASE}/api/guess`, {
       method: "POST",
@@ -198,3 +238,4 @@ document.addEventListener("keydown", (e) => {
 buildGrid();
 buildKeyboard();
 newGame();
+loadWords();
