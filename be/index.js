@@ -37,8 +37,6 @@ function pickWordForToday() {
   // Convert first 8 hex digits into an integer
   const value = parseInt(hash.substring(0, 8), 16);
 
-  console.log(WORDS[value % WORDS.length]);
-
   return WORDS[value % WORDS.length];
 }
 

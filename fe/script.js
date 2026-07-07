@@ -138,7 +138,7 @@ async function submitGuess() {
   setStatus("Checking...");
 
   if (!validWords.has(currentGuess.toLowerCase())) {
-    setStatus("Not in word list");
+    setStatus("Not a valid word");
     return;
   }
   try {
