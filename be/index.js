@@ -26,6 +26,14 @@ const crypto = require("crypto");
 
 const SECRET_KEY = "my-super-secret-key"; // keep this private
 
+const app = express();
+const PORT = process.env.PORT || 3000;
+const WORD_LENGTH = 5;
+const MAX_ATTEMPTS = 5;
+
+app.use(cors());
+app.use(express.json());
+
 function pickWordForToday() {
   const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
 
@@ -39,14 +47,6 @@ function pickWordForToday() {
 
   return WORDS[value % WORDS.length];
 }
-
-const app = express();
-const PORT = 3000;
-const WORD_LENGTH = 5;
-const MAX_ATTEMPTS = 5;
-
-app.use(cors());
-app.use(express.json());
 
 // ---- Load word list from words.csv (column: word) ----
 function loadWords() {
