@@ -1,5 +1,5 @@
 // ---- Config ----
-const API_BASE = "http://localhost:3000";
+const API_BASE = "http://3.84.101.107:3000";
 const WORD_LENGTH = 5; // guesses/feedback are 5 letters
 const NUM_ROWS = 6;
 const NUM_COLS = 6; // grid spec: 5 rows x 6 cols (6th column unused, reserved/blank)
