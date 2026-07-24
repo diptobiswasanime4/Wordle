@@ -118,7 +118,7 @@ function scoreGuess(guess, answer) {
   return result.join("");
 }
 
-app.get("api/health-check", (req, res) => {
+app.get("/api/health-check", (req, res) => {
   res.send("API health is ok");
 });
 
@@ -158,6 +158,6 @@ app.post("/api/guess", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Wordle API running at http://localhost:${PORT}`);
+  console.log(`API running on Port ${PORT}`);
   console.log(`Loaded ${WORDS.length} words from words.csv`);
 });
