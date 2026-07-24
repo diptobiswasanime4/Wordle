@@ -118,6 +118,10 @@ function scoreGuess(guess, answer) {
   return result.join("");
 }
 
+app.get("api/health-check", (req, res) => {
+  res.send("API health is ok");
+});
+
 // ---- Routes ----
 app.post("/api/new-game", (req, res) => {
   state.answer = pickWordForToday();
