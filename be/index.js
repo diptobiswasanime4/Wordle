@@ -118,6 +118,10 @@ function scoreGuess(guess, answer) {
   return result.join("");
 }
 
+app.get("/", (req, res) => {
+  res.send("API Base");
+});
+
 app.get("/api/health-check", (req, res) => {
   res.send("API health is ok");
 });
